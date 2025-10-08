@@ -1,0 +1,36 @@
+:root {
+  --bg:#0b1220;
+  --card:#0f1724;
+  --accent:#f5c156;
+  --muted:#94a3b8;
+  --white:#eef2ff;
+}
+*{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+html,body,#app{height:100%;margin:0;background:linear-gradient(180deg,#071022, #0b1220);color:var(--white)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:transparent}
+header h1{margin:0;font-size:20px}
+.top-controls button{margin-left:8px;padding:8px 10px;border-radius:8px;border:none;background:var(--accent);color:#000;font-weight:600;cursor:pointer}
+main{display:grid;grid-template-columns:260px 1fr 320px;gap:18px;padding:18px}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+#leftPane .panel label{display:block;margin:10px 0}
+#leftPane input,#leftPane select{width:100%;padding:6px;margin-top:4px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--white)}
+#centerPane{display:flex;flex-direction:column;gap:12px}
+#pitch{background:linear-gradient(180deg,#0b1a12,#071014);border-radius:12px;padding:18px;min-height:360px;position:relative}
+#pitchOverlay{position:relative;height:240px;border-radius:8px;background:linear-gradient(180deg,#1b3b1d,#0b2412);margin-bottom:16px}
+#ball{width:18px;height:18px;border-radius:50%;background:var(--accent);position:absolute;left:50%;transform:translateX(-50%);top:12px}
+#controls{display:flex;gap:8px;align-items:center}
+#controls button, #controls select{padding:8px 10px;border-radius:8px;border:none;background:rgba(255,255,255,0.08);color:var(--white);cursor:pointer}
+#matchLog{max-height:260px;overflow:auto}
+#logContents{font-family:monospace;font-size:13px;max-height:180px;overflow:auto}
+#rightPane .panel{min-height:120px}
+footer{padding:10px 18px;text-align:center;color:var(--muted)}
+#scoreSummary{font-weight:700}
+.batsman-row, .bowler-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+button.small{padding:6px 8px;font-size:13px}
+
+/* responsive */
+@media(max-width:900px){
+  main{grid-template-columns:1fr;}
+  #leftPane, #rightPane{order:2}
+  #centerPane{order:1}
+}

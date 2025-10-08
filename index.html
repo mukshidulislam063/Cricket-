@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser Cricket — Full Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Cricket — Real World (Browser)</h1>
+      <div class="top-controls">
+        <button id="newMatchBtn">New Match</button>
+        <button id="saveBtn">Save Match</button>
+        <button id="loadBtn">Load Match</button>
+        <button id="settingsBtn">Settings</button>
+      </div>
+    </header>
+
+    <main>
+      <aside id="leftPane">
+        <section class="panel">
+          <h2>Match Setup</h2>
+          <label>Team A name:<input id="teamAName" value="Team A"></label>
+          <label>Team B name:<input id="teamBName" value="Team B"></label>
+          <label>Overs per innings:<input id="oversInput" type="number" min="1" max="50" value="5"></label>
+          <label>Players per team:<input id="playersInput" type="number" min="5" max="11" value="11"></label>
+          <label>Toss: 
+            <select id="tossChoice">
+              <option value="random">Random</option>
+              <option value="teamA">Team A</option>
+              <option value="teamB">Team B</option>
+            </select>
+          </label>
+          <button id="startMatchBtn">Start Match</button>
+        </section>
+
+        <section class="panel">
+          <h2>Scorecard</h2>
+          <div id="scorecard">
+            <div id="inningsInfo">No match</div>
+            <div id="scoreSummary"></div>
+            <div id="batsmenList"></div>
+            <div id="bowlerList"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section id="centerPane">
+        <div id="pitch">
+          <div id="pitchOverlay">
+            <div id="ball"></div>
+          </div>
+          <div id="controls">
+            <button id="bowlBtn">Bowl</button>
+            <button id="batBtn">Play Shot</button>
+            <select id="shotSelect">
+              <option value="defend">Defend (low risk)</option>
+              <option value="drive">Drive (medium)</option>
+              <option value="pull">Pull (medium)</option>
+              <option value="slog">Slog (high risk)</option>
+              <option value="leave">Leave</option>
+            </select>
+            <label id="aiToggleLabel">AI Control: 
+              <input id="aiToggle" type="checkbox" checked>
+            </label>
+          </div>
+        </div>
+
+        <div id="matchLog" class="panel">
+          <h2>Match Log</h2>
+          <div id="logContents"></div>
+          <div class="log-controls">
+            <button id="clearLogBtn">Clear Log</button>
+            <button id="replayOverBtn">Replay Last Over</button>
+          </div>
+        </div>
+      </section>
+
+      <aside id="rightPane">
+        <section class="panel">
+          <h2>Live Stats</h2>
+          <div id="liveStats"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Match Summary</h2>
+          <div id="matchSummary"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Created for demo. Save feature uses localStorage.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
